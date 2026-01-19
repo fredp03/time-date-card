@@ -5,7 +5,7 @@ const html = LitElement.prototype.html;
 const css = LitElement.prototype.css;
 
 console.info(
-  `%c TIME-DATE-CARD %c v1.0.1 `,
+  `%c TIME-DATE-CARD %c v1.0.2 `,
   "color: white; background: #555; font-weight: bold;",
   "color: white; background: #424242; font-weight: bold;"
 );
@@ -39,6 +39,10 @@ class TimeDateCard extends LitElement {
       justify-content: flex-start;
       align-items: center;
       gap: 26px;
+    }
+
+    .wrapper.overlay-mode {
+      mix-blend-mode: overlay;
     }
 
     .time {
@@ -97,6 +101,7 @@ class TimeDateCard extends LitElement {
     this.config = {
       show_seconds: false,
       time_format: '12h',
+      use_overlay: false,
       ...config
     };
   }
@@ -147,8 +152,9 @@ class TimeDateCard extends LitElement {
   }
 
   render() {
+    const overlayClass = this.config.use_overlay ? 'overlay-mode' : '';
     return html`
-      <div class="wrapper">
+      <div class="wrapper ${overlayClass}">
         <div class="time">${this._time}</div>
         <div class="date">
           <span class="date-text">${this._date.text}</span><sup class="date-suffix">${this._date.suffix}</sup>
