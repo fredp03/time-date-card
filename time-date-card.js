@@ -5,7 +5,7 @@ const html = LitElement.prototype.html;
 const css = LitElement.prototype.css;
 
 console.info(
-  `%c TIME-DATE-CARD %c v1.0.0 `,
+  `%c TIME-DATE-CARD %c v1.0.1 `,
   "color: white; background: #555; font-weight: bold;",
   "color: white; background: #424242; font-weight: bold;"
 );
@@ -23,16 +23,14 @@ class TimeDateCard extends LitElement {
 
     :host {
       font-family: 'Karla', sans-serif;
-      --card-bg: #424242;
-      --text-color: white;
-      --border-color: #BDBDBD;
+      --card-bg: var(--ha-card-background, #424242);
+      --text-color: var(--primary-text-color, #ffffff);
+      --border-color: var(--divider-color, #e0e0e0);
     }
 
     .wrapper {
       padding: 25px;
       background: var(--card-bg);
-      mix-blend-mode: overlay;
-      isolation: isolate;
       border-radius: 16px;
       outline: 1px var(--border-color) solid;
       outline-offset: -1px;
